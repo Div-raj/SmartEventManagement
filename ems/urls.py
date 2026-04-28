@@ -2,6 +2,7 @@
 EMS URL Patterns — complete routing for all features.
 """
 from django.urls import path
+
 from . import views
 
 urlpatterns = [
@@ -15,20 +16,25 @@ urlpatterns = [
     path('dashboard/', views.dashboard, name='dashboard'),
 
     # ── Events (Public) ────────────────────────
-    path('events/', views.event_list, name='event_list'),
-    path('events/<slug:slug>/', views.event_detail, name='event_detail'),
 
     # ── Events (Manager/Admin) ─────────────────
     path('events/create/', views.event_create, name='event_create'),
     path('events/<slug:slug>/edit/', views.event_edit, name='event_edit'),
     path('events/<slug:slug>/delete/', views.event_delete, name='event_delete'),
+
+    path('events/<slug:slug>/register/', views.register_for_event, name='register_for_event'),
+    path('events/<slug:slug>/attendees/', views.event_registrations, name='event_registrations'),
+
+    path('events/', views.event_list, name='event_list'),
+
+    path('events/<slug:slug>/', views.event_detail, name='event_detail'),
+
     path('my-events/', views.manager_events, name='manager_events'),
+    path('my-registrations/', views.my_registrations, name='my_registrations'),
+
 
     # ── Registrations ──────────────────────────
-    path('events/<slug:slug>/register/', views.register_for_event, name='register_for_event'),
     path('registrations/<str:reg_id>/cancel/', views.cancel_registration, name='cancel_registration'),
-    path('my-registrations/', views.my_registrations, name='my_registrations'),
-    path('events/<slug:slug>/attendees/', views.event_registrations, name='event_registrations'),
 
     # ── Analytics ──────────────────────────────
     path('analytics/', views.analytics_dashboard, name='analytics_dashboard'),
@@ -47,3 +53,4 @@ urlpatterns = [
     path('admin-panel/export/registrations/', views.export_registrations_csv, name='export_registrations'),
     path('admin-panel/export/events/', views.export_events_csv, name='export_events'),
 ]
+
